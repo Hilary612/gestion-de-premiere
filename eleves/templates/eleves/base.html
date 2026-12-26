@@ -1,0 +1,44 @@
+{% load static %}
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Gestion Primaire{% endblock %}</title>
+<link rel="icon" type="image/svg+xml" href="{% static 'eleves/gp-icon.svg' %}">
+<link rel="manifest" href="{% static 'eleves/manifest.json' %}">
+<meta name="theme-color" content="#1F6F43">
+<meta name="application-name" content="Gestion Primaire">
+<link href="{% static 'eleves/vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
+<style>
+:root{--navy:#1F6F43;--blue:#1F6F43;--line:#dde4ec;--muted:#697586}
+body{font-family:Arial,sans-serif;background:#f8f9fa;color:#253140}
+.topbar{background:var(--navy)}
+.brand-mark{width:36px;height:36px;border-radius:8px;background:#ffffff20;display:grid;place-items:center;font-size:19px}
+.navbar-brand{font-weight:700}
+.page-wrap{max-width:1100px}
+.card{border:1px solid var(--line);border-radius:8px;box-shadow:0 .125rem .25rem rgba(0,0,0,.075)}
+.stat-card{min-height:110px}
+.stat-icon{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-size:18px}
+.muted{color:var(--muted)}
+.btn{border-radius:6px;font-weight:600}
+.btn-primary{background:var(--blue);border-color:var(--blue)}
+.form-control,.form-select{border-radius:6px;padding:.65rem .8rem;border-color:#ccd5df}
+.table thead th{color:#596779;font-size:.78rem;background:#f7f8fa;white-space:nowrap}
+.table td{vertical-align:middle}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e9eef5;color:#2855ad;font-weight:700}
+.section-title{font-weight:700}
+footer{color:#8793a5;font-size:.8rem}
+</style></head><body>
+<nav class="navbar navbar-dark topbar py-3"><div class="container page-wrap">
+<a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'tableau_bord' %}"><span class="brand-mark" style="font-weight:800;letter-spacing:-1px">GP</span>Gestion Primaire</a>
+{% if user.is_authenticated %}<div class="d-flex align-items-center gap-2">
+<a class="text-white text-decoration-none small d-none d-md-inline px-2" href="{% url 'tableau_bord' %}">Tableau de bord</a>
+<a class="text-white text-decoration-none small d-none d-md-inline px-2" href="{% url 'liste_eleves' %}">Élèves</a>
+<span class="text-white-50 small d-none d-sm-inline">{{ user.username }}</span>
+<form method="post" action="{% url 'deconnexion' %}" class="m-0">{% csrf_token %}<button class="btn btn-sm btn-outline-light">Déconnexion</button></form>
+</div>{% endif %}</div></nav>
+<main class="container page-wrap py-4 py-md-5">
+{% if messages %}{% for message in messages %}<div class="alert alert-{{ message.tags|default:'success' }} alert-dismissible fade show">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>{% endfor %}{% endif %}
+{% block content %}{% endblock %}
+<footer class="text-center mt-5">Gestion Primaire · Outil de gestion scolaire</footer></main>
+<script src="{% static 'eleves/vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+</body></html>

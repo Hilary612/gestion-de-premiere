@@ -1,0 +1,35 @@
+
+# Environnements virtuels
+venv/
+.venv/
+env/
+
+# Fichiers Python temporaires
+__pycache__/
+*.py[cod]
+
+# Variables et secrets
+.env
+.env.*
+!.env.example
+
+# Bases de données
+*.sqlite3
+*.db
+
+# Fichiers statiques générés
+staticfiles/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Fichiers de compilation et installation
+build/
+build-app/
+dist/
+dist-app/
+installer/
+
+# Fichiers de configuration locaux
+.vscode/

@@ -1,0 +1,23 @@
+{
+  "name": "Gestion Primaire",
+  "short_name": "GP",
+  "description": "Application de gestion scolaire",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#1F6F43",
+  "background_color": "#F8F9FA",
+  "icons": [
+    {
+      "src": "/static/eleves/gp-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/eleves/gp-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

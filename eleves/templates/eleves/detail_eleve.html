@@ -1,0 +1,15 @@
+{% extends "eleves/base.html" %}
+{% block title %}Fiche élève · Gestion Primaire{% endblock %}
+{% block content %}
+<div class="mb-4"><a href="{% url 'liste_eleves' %}" class="small text-decoration-none">← Retour à la liste</a></div>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div><p class="text-primary fw-semibold small mb-1">FICHE INDIVIDUELLE</p><h1 class="h2 section-title">{{ eleve.prenom }} {{ eleve.nom }}</h1><p class="muted">Matricule : {{ eleve.matricule }}</p></div>
+<div class="d-flex gap-2"><a href="{% url 'modifier_eleve' eleve.pk %}" class="btn btn-primary">Modifier</a><form method="post" action="{% url 'supprimer_eleve' eleve.pk %}" onsubmit="return confirm('Confirmer la suppression ?');">{% csrf_token %}<button class="btn btn-outline-danger">Supprimer</button></form></div></div>
+<div class="row g-3"><div class="col-lg-6"><div class="card p-4 h-100"><h2 class="h5 fw-bold mb-3">Informations de l'élève</h2><div class="row g-3">
+<div class="col-6"><div class="muted small">Nom</div><b>{{ eleve.nom }}</b></div><div class="col-6"><div class="muted small">Prénom</div><b>{{ eleve.prenom }}</b></div>
+<div class="col-6"><div class="muted small">Genre</div><b>{{ eleve.get_genre_display }}</b></div><div class="col-6"><div class="muted small">Classe</div><b>{{ eleve.get_classe_display }}</b></div></div></div></div>
+<div class="col-lg-6"><div class="card p-4 h-100"><h2 class="h5 fw-bold mb-3">Parent référent</h2><div class="row g-3">
+<div class="col-6"><div class="muted small">Type</div><b>{{ eleve.get_type_parent_display }}</b></div><div class="col-6"><div class="muted small">Téléphone</div><b>{{ eleve.parent_telephone }}</b></div>
+<div class="col-12"><div class="muted small">Nom et prénom</div><b>{{ eleve.parent_prenom }} {{ eleve.parent_nom }}</b></div>
+<div class="col-6"><div class="muted small">Sait lire</div><span class="badge {% if eleve.parent_sait_lire %}text-bg-success{% else %}text-bg-secondary{% endif %}">{% if eleve.parent_sait_lire %}Oui{% else %}Non{% endif %}</span></div>
+<div class="col-6"><div class="muted small">Sait écrire</div><span class="badge {% if eleve.parent_sait_ecrire %}text-bg-success{% else %}text-bg-secondary{% endif %}">{% if eleve.parent_sait_ecrire %}Oui{% else %}Non{% endif %}</span></div></div></div></div></div>
+{% endblock %}

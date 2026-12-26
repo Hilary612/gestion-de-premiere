@@ -1,0 +1,11 @@
+{% extends "eleves/base.html" %}
+{% block title %}{{ titre }} · Gestion Primaire{% endblock %}
+{% block content %}
+<div class="mb-4"><a href="{% url 'liste_eleves' %}" class="small text-decoration-none">← Retour à la liste</a><p class="text-primary fw-semibold small mt-3 mb-1">DOSSIER SCOLAIRE</p><h1 class="h2 section-title">{{ titre }}</h1><p class="muted">Renseignez les informations de l'élève et de son parent référent.</p></div>
+<form method="post" class="card p-3 p-md-4">{% csrf_token %}
+{% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+<div class="d-flex align-items-center gap-2 mb-3"><span class="badge text-bg-primary">1</span><h2 class="h5 fw-bold mb-0">Informations de l'élève</h2></div><div class="row g-3">
+{% for field in form %}{% if field.name == "type_parent" %}</div><hr class="my-4"><div class="d-flex align-items-center gap-2 mb-3"><span class="badge text-bg-primary">2</span><h2 class="h5 fw-bold mb-0">Informations du parent</h2></div><div class="row g-3">{% endif %}
+<div class="col-12 col-md-6"><label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>{% endfor %}
+</div><hr class="my-4"><div class="d-flex gap-2"><button class="btn btn-primary px-4" type="submit">Enregistrer</button><a class="btn btn-light border px-4" href="{% url 'liste_eleves' %}">Annuler</a></div></form>
+{% endblock %}

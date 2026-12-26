@@ -1,0 +1,8 @@
+{% extends "eleves/base.html" %}
+{% block title %}Connexion · Gestion Primaire{% endblock %}
+{% block content %}<div class="row justify-content-center align-items-center" style="min-height:65vh"><div class="col-sm-10 col-md-6 col-lg-4">
+<div class="card p-4"><div class="text-center mb-3"><div class="mx-auto mb-2 d-grid place-items-center" style="width:78px;height:78px;border-radius:22px;background:#1F6F43;color:white;font-size:34px;font-weight:800;letter-spacing:-2px">GP</div><h1 class="h4 fw-bold">Bienvenue</h1><p class="muted small">Connectez-vous à votre espace de gestion</p></div>
+{% if form.errors %}<div class="alert alert-danger">Identifiants incorrects. Veuillez réessayer.</div>{% endif %}
+<form method="post">{% csrf_token %}{% for field in form %}<div class="mb-3"><label class="form-label fw-semibold">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>{% endfor %}
+<input type="hidden" name="next" value="{{ next }}"><button class="btn btn-primary w-100 py-2">Se connecter</button></form>
+</div></div></div>{% endblock %}
